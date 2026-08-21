@@ -1,6 +1,6 @@
 # tiny-gpt-from-scratch
 
-A small, focused repo for learning and implementing a character-level GPT on tiny Shakespeare.
+A small, focused scaffold for learning and implementing your own character-level GPT on tiny Shakespeare.
 
 ## Scope (v1)
 
@@ -37,24 +37,34 @@ Explicitly out of scope for v1:
    - `python scripts/fetch_tiny_shakespeare.py`
 2. Preprocess:
    - `python scripts/preprocess.py`
-3. Train:
-   - `python scripts/train.py --max_iters 500`
-4. Generate:
-   - `python scripts/generate.py --prompt "ROMEO:" --max_new_tokens 200`
+3. Run scaffold checks:
+   - `python scripts/train.py --sanity_checks`
+4. Implement your own model + training + generation code:
+   - `src/gpt_small/model.py`
+   - `scripts/train.py`
+   - `scripts/generate.py`
 
-## Debug-first guardrails included
+## What is intentionally not pre-coded
 
-- tensor shape assertions in model forward pass
+- GPT attention blocks
+- training loop and optimizer step
+- evaluation loop and checkpoint logic
+- text generation logic
+
+This is deliberate so you can build it yourself end-to-end.
+
+## Debug-first guardrails to add while implementing
+
+- tensor shape assertions in your model forward pass
 - causal mask shape checks
-- batching sanity checks
-- optional one-batch overfit sanity check (`--sanity_checks`)
+- batching sanity checks (`scripts/train.py --sanity_checks`)
 - periodic train/val loss eval, tokens/sec logging, sample text logging
 
-## Checkpointing and Colab reliability
+## Checkpointing and Colab reliability plan
 
-Training saves checkpoints periodically and supports resume:
-- save interval: `--checkpoint_every`
-- resume path: `--resume_from`
+When you implement training, include:
+- periodic checkpoint save (`--checkpoint_every`)
+- resume from checkpoint (`--resume_from`)
 
 For Colab free tier:
 - mount Google Drive
